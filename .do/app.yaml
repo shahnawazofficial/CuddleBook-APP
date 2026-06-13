@@ -1,0 +1,55 @@
+name: cuddlebook
+
+services:
+  # ─── FastAPI Backend ──────────────────────────────────────────────────────
+  - name: cuddlebook-backend
+    source_dir: backend
+    github:
+      repo: shahnawazofficial/CuddleBook-APP
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    run_command: ./start.sh
+    http_port: 8000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 20
+    envs:
+      - key: APP_NAME
+        value: CuddleBook
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        value: ${cuddlebook-db.DATABASE_URL}
+      - key: JWT_SECRET_KEY
+        value: "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_AT_LEAST_32_CHARS"
+        type: SECRET
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "30"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: GEMINI_API_KEY
+        value: "PASTE_YOUR_GEMINI_API_KEY_HERE"
+        type: SECRET
+      - key: PASSWORD_RESET_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_FROM_EMAIL
+        value: no-reply@cuddlebook.app
+    routes:
+      - path: /
+
+  # ─── Managed PostgreSQL Database ──────────────────────────────────────────
+databases:
+  - name: cuddlebook-db
+    engine: PG
+    version: "16"
+    size: db-s-dev-database
+    num_nodes: 1

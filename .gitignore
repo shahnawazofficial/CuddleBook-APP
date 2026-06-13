@@ -1,0 +1,46 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ─── Environment & Secrets ────────────────────────────────────────────────────
+.env
+backend/.env
+.env.local
+.env.*.local
+
+# ─── Databases ────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Storage (user uploads / exported PDFs) ───────────────────────────────────
+backend/storage/
+
+# ─── Flutter ──────────────────────────────────────────────────────────────────
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/pubspec.lock
+frontend/.idea/
+frontend/*.iml
+
+# ─── IDE / OS ─────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+# (keep docker-compose.yml and Dockerfile — exclude runtime volumes)
+backend/storage/

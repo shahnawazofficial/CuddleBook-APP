@@ -1,0 +1,11 @@
+{
+  "name": "CuddleBook",
+  "short_name": "CuddleBook",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#28766F",
+  "description": "AI-assisted personal journaling books",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}
